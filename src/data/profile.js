@@ -11,7 +11,7 @@ export const profile = {
   github: 'https://github.com/sahiljunghare1032',
   linkedin: '',
   resume: '', // put the PDF in public/documents and write: 'documents/Sahil_Junghare_Resume.pdf'
-  siteUrl: 'sahiljunghare-portfolio.github.io',
+  siteUrl: 'https://sahiljunghare1032.github.io',
   education: {
     degree: 'B.Tech, Electronics and Telecommunication Engineering',
     college: 'Government College of Engineering, Amravati',
