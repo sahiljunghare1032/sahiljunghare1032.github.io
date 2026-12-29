@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-lime: #a3e635;
+}
+:root, .dark-zone { color-scheme: dark; --bg: #080a09; --panel: #101312; --ink: #f6f7f2; --soft: #b6bdb8; --line: #2a302d; --accent: #a3e635; }
+:root[data-mode="light"] { color-scheme: light; --bg: #fff; --panel: #f1f4ef; --ink: #101211; --soft: #4a534d; --line: #d5dbd3; --accent: #446a0b; }
+:root[data-mode="light"] .dark-zone { color-scheme: dark; --bg: #080a09; --panel: #101312; --ink: #f6f7f2; --soft: #b6bdb8; --line: #2a302d; --accent: #a3e635; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  button { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  input[type="range"] { height: 44px; width: 100%; accent-color: #a3e635; cursor: pointer; }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 1340px; margin-inline: auto; padding-inline: clamp(18px, 5vw, 64px); }
+  .zone { padding-block: clamp(76px, 10vw, 150px); }
+  .h1 { font-size: clamp(54px, 8.4vw, 124px); }
+  .h2 { font-size: clamp(46px, 6.6vw, 96px); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 99px; font-weight: 500; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s, background-color .2s; }
+  .btn:hover { border-color: var(--accent); }
+  .btn-main { background: #a3e635; color: #101211; border-color: #a3e635; }
+  .btn-main:hover { background: #bef264; border-color: #bef264; }
+  .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--accent); }
+  .link:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .skip { position: fixed; left: 12px; top: -80px; z-index: 60; background: #a3e635; color: #101211; padding: 12px 18px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+  .page { animation: enter .35s ease-out; }
+  .shot { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  a:hover .shot { transform: scale(1.035); }
+  .glow { background: radial-gradient(60% 70% at 70% 45%, color-mix(in srgb, var(--accent) 9%, transparent), transparent); }
+
+  .hero { display: flex; align-items: flex-end; min-height: max(680px, 100svh); }
+  .hero-board { position: absolute; top: 104px; left: 50%; height: 88%; translate: -50% 0; animation: lift 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 34%, rgb(8 10 9 / .55) 52%, rgb(8 10 9 / .94) 76%, #080a09), radial-gradient(70% 80% at 50% 38%, transparent 45%, rgb(8 10 9 / .7)); }
+  .hero-name { font-size: clamp(58px, 14.2vw, 236px); line-height: .86; letter-spacing: -0.035em; animation: rise 1s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .progress { position: fixed; inset: 0 0 auto; height: 3px; background: #a3e635; transform-origin: 0 0; transform: scaleX(0); }
+}
+@keyframes enter { from { opacity: 0; } }
+@keyframes lift { from { opacity: 0; transform: translateY(50px) scale(1.04); } }
+@keyframes rise { from { opacity: 0; transform: translateY(44px); } }
+@keyframes grow { to { transform: scaleX(1); } }
+/* Scroll motion runs only where the browser supports it, so nothing can stay hidden. */
+@supports (animation-timeline: view()) {
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
