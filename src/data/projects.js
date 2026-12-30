@@ -5,6 +5,7 @@
 // features: [text, 'done' | 'planned']
 // flow:     columns of the system diagram, left to right
 // cover:    main photo; cardCover: optional different photo for the card
+// fact:     one short figure for the large panel on the home page
 // images:   [file name in public/images without .webp, caption]
 const gh = 'https://github.com/sahiljunghare1032/'
 
@@ -24,7 +25,7 @@ export const projects = [
     testing: ['The assembled board captures and displays live waveforms, as shown in the photographs.', 'Bandwidth and measurement accuracy have not been formally measured.'],
     limitations: ['Sampling is timed in software, so frequency readings depend on an estimated sample interval.', 'There is no trigger, so repeating waveforms may drift on screen.'],
     future: ['Hardware-timed sampling using DMA', 'Edge triggering', 'Accuracy checks against a reference instrument'],
-    cover: 'dso-running', cardCover: 'dso-assembled', github: gh + 'Digital-Oscilloscope', video: '',
+    cover: 'dso-running', cardCover: 'dso-assembled', fact: ['320', 'samples in every frame'], github: gh + 'Digital-Oscilloscope', video: '',
     images: [['dso-running', 'The finished board capturing a live signal'], ['dso-trace', 'A captured trace, with the scale controls beside the Pico'], ['dso-assembled', 'Assembled board on the bench'], ['dso-soldering', 'Soldering the single-sided board'], ['dso-layout', 'PCB layout in KiCad'], ['dso-3d', '3D model of the board'], ['dso-schematic', 'Full schematic']],
   },
   {
@@ -42,7 +43,7 @@ export const projects = [
     testing: ['All 16 automated software tests passed.', 'The six output devices each responded in a standalone bench test.', 'Local TCP checks confirmed acknowledgements and disconnect handling.', 'The complete wireless system still needs a recorded end-to-end test.'],
     limitations: ['Detection accuracy, wireless range and alert delay have not been measured.', 'Low light, dark glasses and extreme head angles can prevent tracking.', 'It is an advisory prototype and does not control a vehicle.'],
     future: ['Recorded end-to-end hardware tests', 'Threshold checks on labelled recordings', 'Infrared imaging for low light', 'A driver stage for the 5 V buzzer'],
-    cover: 'dg-board', github: gh + 'Drowsiness-Detection', video: '',
+    cover: 'dg-board', fact: ['0.8 s', 'of eye closure raises a warning'], github: gh + 'Drowsiness-Detection', video: '',
     images: [['dg-board', 'The ESP32 alert unit with motor driver, battery and outputs'], ['dg-setup', 'Desktop application with the alert unit'], ['dg-soldering', 'Hand-soldered connections'], ['dg-circuit', 'Wiring diagram']],
   },
   {
@@ -59,7 +60,7 @@ export const projects = [
     testing: ['KiCad design rule check: 0 errors and 0 warnings.', 'Physical testing has not been done.'],
     limitations: ['The board has not been fabricated.', 'The planned PSpice simulation of the power supply was not completed.', 'A wrong jumper setting could expose 3.3 V parts to 5 V.'],
     future: ['ESD and reverse polarity protection', 'Dedicated test points', 'Keyed connectors', 'Logic-level translation'],
-    cover: 'i2c-3d', github: gh + 'i2c_to_Spi', video: '',
+    cover: 'i2c-3d', fact: ['2', 'copper layers, with an unbroken ground plane'], github: gh + 'i2c_to_Spi', video: '',
     images: [['i2c-3d', '3D render from KiCad'], ['i2c-layout', 'Top layer routing'], ['i2c-size', 'Board size check: 64 × 32 mm'], ['i2c-schematic', 'Schematic']],
   },
   {

@@ -44,22 +44,43 @@
   .glow { background: radial-gradient(60% 70% at 70% 45%, color-mix(in srgb, var(--accent) 9%, transparent), transparent); }
 
   .hero { display: flex; align-items: flex-end; min-height: max(680px, 100svh); }
-  .hero-board { position: absolute; top: 104px; left: 50%; height: 88%; translate: -50% 0; animation: lift 1.4s cubic-bezier(.2,.7,.2,1) both; }
-  .hero .hero-note { display: none; }
+  .hero-pcb { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-person { position: absolute; top: 92px; left: 50%; height: calc(100% - 92px); translate: -50% 0; animation: lift 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .pulse { stroke-dasharray: 5 95; stroke-dashoffset: 5; animation: signal var(--t) var(--d) linear infinite; }
+  .hero .hero-note { display: none; padding: 10px 16px; border-radius: 12px; background: rgb(8 10 9 / .86); }
   @media (min-width: 1200px) and (min-aspect-ratio: 4/3) { .hero .hero-note { display: inline-flex; } .hero p.hero-note { display: block; } }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 34%, rgb(8 10 9 / .55) 52%, rgb(8 10 9 / .94) 76%, #080a09), radial-gradient(70% 80% at 50% 38%, transparent 45%, rgb(8 10 9 / .7)); }
+  .hero-shade { position: absolute; inset: 0; background: radial-gradient(60% 75% at 50% 34%, transparent 40%, rgb(8 10 9 / .72)), linear-gradient(to bottom, transparent 40%, rgb(8 10 9 / .55) 60%, rgb(8 10 9 / .94) 80%, #080a09); }
+  .hero-person img { filter: grayscale(1) contrast(1.08) brightness(.94); }
+  .hero-pcb { opacity: .8; }
+
+  .stack-item { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--panel); }
+  .stack-item + .stack-item { margin-top: 28px; }
+  @media (min-width: 900px) { .stack-item { grid-template-columns: 5fr 7fr; min-height: 560px; } }
+  @media (min-width: 900px) and (min-height: 680px) { .stack-item { position: sticky; top: calc(92px + var(--n) * 14px); height: min(640px, calc(100vh - 150px)); min-height: 520px; } .stack-item + .stack-item { margin-top: 60px; } }
+
+  .rail { display: none; }
+  @media (min-width: 1280px) { .rail { position: fixed; z-index: 30; left: 14px; top: 50%; translate: 0 -50%; display: grid; } }
+  .rail::before { content: ""; position: absolute; left: 15px; top: 22px; bottom: 22px; width: 2px; background: var(--line); }
+  .rail button { position: relative; display: flex; align-items: center; height: 44px; gap: 6px; color: var(--ink); font-size: 14px; }
+  .rail i { width: 32px; display: grid; place-items: center; }
+  .rail i::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--soft); background: var(--bg); transition: background-color .2s, border-color .2s; }
+  .rail [aria-current] i::before { background: var(--accent); border-color: var(--accent); }
+  .rail span { padding: 3px 10px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .2s; }
+  .rail button:hover span, .rail button:focus-visible span { opacity: 1; visibility: visible; }
   .hero-name { font-size: clamp(58px, 14.2vw, 236px); line-height: .86; letter-spacing: -0.035em; animation: rise 1s .15s cubic-bezier(.2,.7,.2,1) both; }
   .progress { position: fixed; inset: 0 0 auto; height: 3px; background: #a3e635; transform-origin: 0 0; transform: scaleX(0); }
 }
 @keyframes enter { from { opacity: 0; } }
-@keyframes lift { from { opacity: 0; transform: translateY(50px) scale(1.04); } }
-@keyframes rise { from { opacity: 0; transform: translateY(44px); } }
+@keyframes lift { from { opacity: 0; transform: translateY(18px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes signal { to { stroke-dashoffset: -100; } }
 @keyframes grow { to { transform: scaleX(1); } }
 /* Scroll motion runs only where the browser supports it, so nothing can stay hidden. */
 @supports (animation-timeline: view()) {
-  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
   .progress { animation: grow linear both; animation-timeline: scroll(root); }
 }
+@media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 .sheet { display: none; }

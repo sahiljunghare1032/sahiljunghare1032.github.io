@@ -60,8 +60,12 @@ export const imageSizes = {
     1638,
     1210
   ],
-  "hero-board": [
-    1069,
-    1355
+  "sahil-portrait": [
+    1023,
+    1332
+  ],
+  "dso-wide": [
+    1600,
+    933
   ]
 }
