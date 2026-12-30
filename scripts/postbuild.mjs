@@ -18,7 +18,7 @@ for (const r of routes) {
   const tags = [
     `<meta name="description" content="${d}" />`, `<link rel="canonical" href="${url(r)}" />`,
     `<meta property="og:type" content="website" />`, `<meta property="og:title" content="${t}" />`, `<meta property="og:description" content="${d}" />`,
-    `<meta property="og:url" content="${url(r)}" />`, `<meta property="og:image" content="${image}" />`, `<meta property="og:image:alt" content="Digital oscilloscope built by Sahil Junghare" />`,
+    `<meta property="og:url" content="${url(r)}" />`, `<meta property="og:image" content="${image}" />`, `<meta property="og:image:alt" content="Portrait of Sahil Junghare in front of a circuit board" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ')
   const dir = out + (r.path === '/' ? '' : r.path)

@@ -5,6 +5,7 @@ import { achievements } from '../data/experience.js'
 import { Link } from '../lib/router.jsx'
 import { Mark, Picture, Status } from '../components/ui.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import CircuitBoard from '../components/CircuitBoard.jsx'
 import Scope from '../components/Scope.jsx'
 import ContactLinks, { ResumeButton } from '../components/ContactLinks.jsx'
 
@@ -25,10 +26,11 @@ export default function Home() {
   return (
     <>
       <section className="hero dark-zone relative -mt-20 overflow-hidden bg-bg text-ink">
-        <div className="hero-board" aria-hidden="true"><Picture name="hero-board" alt="" eager className="h-full w-auto max-w-none" /></div>
+        <CircuitBoard />
+        <div className="hero-person"><Picture name="sahil-portrait" alt={`Portrait of ${profile.name}`} eager className="h-full w-auto max-w-none" /></div>
         <div className="hero-shade" aria-hidden="true" />
-        <p className="absolute top-32 left-[max(5vw,18px)] hero-note max-w-52 text-[15px] text-soft"><span className="text-ink">{profile.role}</span><br />{profile.education.college}</p>
-        <Link to="/projects/digital-oscilloscope" className="link hero-note absolute top-31 right-[max(5vw,18px)] max-w-56 text-right text-[15px] font-normal">My digital oscilloscope, capturing a live signal<LuArrowRight aria-hidden="true" className="shrink-0" /></Link>
+        <p className="absolute top-32 left-[max(5vw,18px)] hero-note max-w-60 text-[15px] text-soft"><span className="text-ink">{profile.role}</span><br />{profile.education.college}</p>
+        <Link to="/projects" className="link hero-note absolute top-32 right-[max(5vw,18px)] max-w-64 text-right text-[15px] font-normal">Embedded hardware, robotics and PCB design<LuArrowRight aria-hidden="true" className="shrink-0" /></Link>
         <div className="relative flex w-full flex-col items-center px-4 pb-14 text-center">
           <h1 className="hero-name">{first} <em>{last}</em></h1>
           <p className="mt-6 max-w-xl text-lg sm:text-xl">{profile.headline}<span className="mt-1 block text-base text-soft sm:text-lg">{profile.subtitle}</span></p>
