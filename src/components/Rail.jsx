@@ -11,6 +11,6 @@ export default function Rail() {
   }, [])
   return (
     <nav className="rail" aria-label="Sections on this page">{stops.map(([id, name]) => (
-      <button key={id} aria-current={now === id ? 'true' : undefined} onClick={() => document.getElementById(id).scrollIntoView()}><i aria-hidden="true" /><span>{name}</span></button>))}</nav>
+      <button key={id} aria-label={name} aria-current={now === id ? 'true' : undefined} onClick={() => document.getElementById(id).scrollIntoView()}><i aria-hidden="true" /><span aria-hidden="true">{name}</span></button>))}</nav>
   )
 }
