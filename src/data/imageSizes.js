@@ -63,5 +63,9 @@ export const imageSizes = {
   "sahil-portrait": [
     1023,
     1332
+  ],
+  "dso-wide": [
+    1600,
+    933
   ]
 }

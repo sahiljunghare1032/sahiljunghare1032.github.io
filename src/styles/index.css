@@ -49,7 +49,24 @@
   .pulse { stroke-dasharray: 5 95; stroke-dashoffset: 5; animation: signal var(--t) var(--d) linear infinite; }
   .hero .hero-note { display: none; padding: 10px 16px; border-radius: 12px; background: rgb(8 10 9 / .86); }
   @media (min-width: 1200px) and (min-aspect-ratio: 4/3) { .hero .hero-note { display: inline-flex; } .hero p.hero-note { display: block; } }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(8 10 9 / .35), transparent 22% 40%, rgb(8 10 9 / .5) 58%, rgb(8 10 9 / .9) 78%, #080a09); }
+  .hero-shade { position: absolute; inset: 0; background: radial-gradient(60% 75% at 50% 34%, transparent 40%, rgb(8 10 9 / .72)), linear-gradient(to bottom, transparent 40%, rgb(8 10 9 / .55) 60%, rgb(8 10 9 / .94) 80%, #080a09); }
+  .hero-person img { filter: grayscale(1) contrast(1.08) brightness(.94); }
+  .hero-pcb { opacity: .8; }
+
+  .stack-item { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--panel); }
+  .stack-item + .stack-item { margin-top: 28px; }
+  @media (min-width: 900px) { .stack-item { grid-template-columns: 5fr 7fr; min-height: 560px; } }
+  @media (min-width: 900px) and (min-height: 680px) { .stack-item { position: sticky; top: calc(92px + var(--n) * 14px); height: min(640px, calc(100vh - 150px)); min-height: 520px; } .stack-item + .stack-item { margin-top: 60px; } }
+
+  .rail { display: none; }
+  @media (min-width: 1280px) { .rail { position: fixed; z-index: 30; left: 14px; top: 50%; translate: 0 -50%; display: grid; } }
+  .rail::before { content: ""; position: absolute; left: 15px; top: 22px; bottom: 22px; width: 2px; background: var(--line); }
+  .rail button { position: relative; display: flex; align-items: center; height: 44px; gap: 6px; color: var(--ink); font-size: 14px; }
+  .rail i { width: 32px; display: grid; place-items: center; }
+  .rail i::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--soft); background: var(--bg); transition: background-color .2s, border-color .2s; }
+  .rail [aria-current] i::before { background: var(--accent); border-color: var(--accent); }
+  .rail span { padding: 3px 10px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .2s; }
+  .rail button:hover span, .rail button:focus-visible span { opacity: 1; visibility: visible; }
   .hero-name { font-size: clamp(58px, 14.2vw, 236px); line-height: .86; letter-spacing: -0.035em; animation: rise 1s .15s cubic-bezier(.2,.7,.2,1) both; }
   .progress { position: fixed; inset: 0 0 auto; height: 3px; background: #a3e635; transform-origin: 0 0; transform: scaleX(0); }
 }
