@@ -10,7 +10,7 @@ export const profile = {
   email: 'sahiljunghare10326@gmail.com',
   github: 'https://github.com/sahiljunghare1032',
   linkedin: '',
-  resume: 'Sahil_Junghare_Resume.pdf', // put the PDF in public/documents and write: 'documents/Sahil_Junghare_Resume.pdf'
+  resume: 'documents/Sahil_Junghare_Resume.pdf', // put the PDF in public/documents and write: 'documents/Sahil_Junghare_Resume.pdf'
   siteUrl: 'https://sahiljunghare1032.github.io',
   education: {
     degree: 'B.Tech, Electronics and Telecommunication Engineering',
