@@ -1,8 +1,12 @@
-import { LuArrowRight, LuArrowUpRight, LuPlay } from 'react-icons/lu'
+import { LuArrowRight, LuArrowUpRight, LuPlay, LuPrinter } from 'react-icons/lu'
 import { byId, projects } from '../data/projects.js'
 import { Link } from '../lib/router.jsx'
 import { BlockDiagram, DRAFT, Missing, Picture, Status } from '../components/ui.jsx'
 import Gallery from '../components/Gallery.jsx'
+import PrintSheet from '../components/PrintSheet.jsx'
+
+// Printing is blocked inside embedded previews, so the button is left out there.
+const CAN_PRINT = import.meta.env.VITE_ROUTER !== 'hash'
 
 const List = ({ items }) => <ul className="grid gap-2">{items.map((x) => <li key={x} className="grid grid-cols-[14px_1fr] gap-2"><i aria-hidden="true" className="mt-[.65em] size-1.5 bg-accent" />{x}</li>)}</ul>
 
@@ -18,6 +22,7 @@ export default function Project({ id }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
   return (
     <article>
+      <PrintSheet project={p} />
       <div className={`wrap grid items-center gap-10 py-12 sm:py-16 ${p.cover ? 'lg:grid-cols-2' : ''}`}>
         <div>
           <Link to="/projects" className="link -mt-3">All projects</Link>
@@ -28,6 +33,7 @@ export default function Project({ id }) {
           <div className="mt-8 flex flex-wrap gap-3">
             {p.github ? <a className="btn btn-main" href={p.github} target="_blank" rel="noreferrer">Code on GitHub<LuArrowUpRight aria-hidden="true" /></a> : <Missing>GitHub repository link</Missing>}
             {p.video ? <a className="btn" href={p.video} target="_blank" rel="noreferrer"><LuPlay aria-hidden="true" />Watch the demo</a> : <Missing>demonstration video link</Missing>}
+            {CAN_PRINT && <button className="btn" onClick={() => print()}><LuPrinter aria-hidden="true" />Print one-page summary</button>}
           </div>
         </div>
         {p.cover && <Picture name={p.cover} alt={p.images[0][1]} eager className="aspect-4/3 w-full rounded border border-line object-cover" />}

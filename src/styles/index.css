@@ -45,6 +45,8 @@
 
   .hero { display: flex; align-items: flex-end; min-height: max(680px, 100svh); }
   .hero-board { position: absolute; top: 104px; left: 50%; height: 88%; translate: -50% 0; animation: lift 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .hero-note { display: none; }
+  @media (min-width: 1200px) and (min-aspect-ratio: 4/3) { .hero .hero-note { display: inline-flex; } .hero p.hero-note { display: block; } }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 34%, rgb(8 10 9 / .55) 52%, rgb(8 10 9 / .94) 76%, #080a09), radial-gradient(70% 80% at 50% 38%, transparent 45%, rgb(8 10 9 / .7)); }
   .hero-name { font-size: clamp(58px, 14.2vw, 236px); line-height: .86; letter-spacing: -0.035em; animation: rise 1s .15s cubic-bezier(.2,.7,.2,1) both; }
   .progress { position: fixed; inset: 0 0 auto; height: 3px; background: #a3e635; transform-origin: 0 0; transform: scaleX(0); }
@@ -59,3 +61,28 @@
   .progress { animation: grow linear both; animation-timeline: scroll(root); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.sheet { display: none; }
+@page { size: A4; margin: 13mm; }
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  body { font-size: 9.5pt; line-height: 1.4; }
+  body:has(.sheet) :is(#root > header, #root > footer, .skip, article > :not(.sheet)) { display: none !important; }
+  .page, .sheet * { animation: none !important; }
+  .sheet { display: block; }
+  .sheet-title { font: 400 27pt/1.1 "Instrument Serif", serif; }
+  .sheet h2 { font: 600 10.5pt var(--font-sans, Inter), sans-serif; letter-spacing: 0; margin: 0 0 2pt; }
+  .sheet section { padding-top: 9pt; }
+  .sheet > header { display: flex; justify-content: space-between; gap: 20pt; border-bottom: 1.5pt solid #111; padding-bottom: 8pt; margin-bottom: 9pt; }
+  .sheet > header > p { text-align: right; white-space: nowrap; }
+  .sheet-top { display: flex; gap: 14pt; }
+  .sheet-top > div { flex: 1; }
+  .sheet-top img { width: 150pt; height: 125pt; object-fit: cover; flex: none; }
+  .sheet-lead { font-size: 11.5pt; font-weight: 600; margin-bottom: 4pt; }
+  .sheet-cols { columns: 2; column-gap: 20pt; }
+  .sheet section { break-inside: avoid; }
+  .sheet ul { list-style: disc; padding-left: 12pt; }
+  .sheet dt { font-weight: 600; }
+  .sheet dd { margin: 0 0 3pt; }
+  .sheet > footer { margin-top: 9pt; border-top: .75pt solid #999; padding-top: 5pt; }
+}

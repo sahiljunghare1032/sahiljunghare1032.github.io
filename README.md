@@ -39,4 +39,6 @@ The site will be at https://sahiljunghare1032.github.io. Every push to `main` up
 
 **New project:** copy a block in `projects.js` and edit it. Its card, filter, page and sitemap entry are created for you.
 
+**One-page summaries:** each project page has a print button that makes an A4 page for interviews. It uses the same project data.
+
 **Custom domain:** add it in Settings, Pages, then update `siteUrl` in `profile.js`.
